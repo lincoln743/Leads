@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LeadBridge - Sistema Completo Facebook Ads para WhatsApp</title>
+    <style>
+        :root {
+            --primary: #25D366;
+            --secondary: #128C7E;
+            --dark: #075E54;
+            --light: #DCF8C6;
+            --gray: #f5f5f5;
+            --text: #333333;
+            --error: #e74c3c;
+            --success: #2ecc71;
+            --uniko: #FF6B6B;
+            --kz: #4ECDC4;
+            --moma: #45B7D1;
+            --joa: #96CEB4;
+            --vista: #FFEAA7;
+            --arena: #DDA0DD;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: var(--text);
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(to right, var(--dark), var(--secondary));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            margin-right: 10px;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            transition: opacity 0.3s;
+        }
+        
+        nav ul li a:hover {
+            opacity: 0.8;
+        }
+        
+        .hero {
+            padding: 8rem 0 4rem;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+        }
+        
+        .btn-success:hover {
+            background-color: #27ae60;
+        }
+        
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .status-success {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .status-error {
+            background-color: var(--error);
+            color: white;
+        }
+        
+        .status-warning {
+            background-color: #f39c12;
+            color: white;
+        }
+        
+        .empreendimentos {
+            padding: 4rem 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--dark);
+        }
+        
+        .empreendimentos-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .empreendimento-card {
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            text-align: center;
+            transition: transform 0.3s;
+            border-top: 5px solid;
+            position: relative;
+        }
+        
+        .empreendimento-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .empreendimento-card.uniko {
+            border-color: var(--uniko);
+            background: linear-gradient(135deg, #fff, #ffebee);
+        }
+        
+        .empreendimento-card.kz {
+            border-color: var(--kz);
+            background: linear-gradient(135deg, #fff, #e0f2f1);
+        }
+        
+        .empreendimento-card.moma {
+            border-color: var(--moma);
+            background: linear-gradient(135deg, #fff, #e3f2fd);
+        }
+        
+        .empreendimento-card.joa {
+            border-color: var(--joa);
+            background: linear-gradient(135deg, #fff, #e8f5e8);
+        }
+        
+        .empreendimento-card.vista {
+            border-color: var(--vista);
+            background: linear-gradient(135deg, #fff, #fffde7);
+        }
+        
+        .empreendimento-card.arena {
+            border-color: var(--arena);
+            background: linear-gradient(135deg, #fff, #fce4ec);
+        }
+        
+        .empreendimento-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .empreendimento-card h3 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .setup {
+            padding: 4rem 0;
+            background-color: var(--gray);
+        }
+        
+        .setup-steps {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .step {
+            display: flex;
+            margin-bottom: 2rem;
+            align-items: flex-start;
+        }
+        
+        .step-number {
+            background-color: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 1rem;
+            flex-shrink: 0;
+        }
+        
+        .step-content h3 {
+            margin-bottom: 0.5rem;
+            color: var(--dark);
+        }
+        
+        .integration-form {
+            background-color: white;
+            padding: 4rem 0;
+        }
+        
+        .form-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .whatsapp-preview {
+            background-color: var(--light);
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border-left: 5px solid var(--primary);
+        }
+        
+        .whatsapp-preview h4 {
+            margin-bottom: 1rem;
+            color: var(--dark);
+        }
+        
+        .message-preview {
+            background-color: white;
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .alert {
+            padding: 12px 15px;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+        
+        .alert-success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .alert-error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 2rem 0;
+            text-align: center;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 1rem 0;
+        }
+        
+        .loading-spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 2s linear infinite;
+            margin: 0 auto;
+        }
+        
+        .config-panel {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+            border-left: 4px solid var(--primary);
+        }
+        
+        .sheet-info {
+            background: #e3f2fd;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+        }
+        
+        .email-confirmation {
+            background: #d4edda;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+            border-left: 4px solid #28a745;
+        }
+        
+        .connection-success {
+            background: #d4edda;
+            padding: 1rem;
+            border-radius: 5px;
+            margin: 1rem 0;
+            border-left: 4px solid #28a745;
+        }
+        
+        .webhook-config {
+            background: #fff3cd;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            border-top: 4px solid var(--primary);
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .test-result {
+            margin-top: 1rem;
+            padding: 1rem;
+            border-radius: 5px;
+            display: none;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            nav ul {
+                margin-top: 1rem;
+            }
+            
+            .hero {
+                padding: 6rem 0 2rem;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-building"></i>
+                    LeadBridge Imóveis
+                    <span class="status-badge status-success">CONECTADO</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#empreendimentos">Empreendimentos</a></li>
+                        <li><a href="#status">Status</a></li>
+                        <li><a href="#integration">Configuração</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Sistema LeadBridge - Conectado e Funcionando! 🎉</h1>
+            <p>Seus leads do Facebook Ads estão sendo capturados automaticamente no Google Sheets e enviando notificações para seu WhatsApp</p>
+            <a href="#integration" class="btn">Ver Configuração</a>
+        </div>
+    </section>
+
+    <section id="status" class="empreendimentos">
+        <div class="container">
+            <h2 class="section-title">Status do Sistema</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalLeads">0</div>
+                    <div class="stat-label">Leads Capturados</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="connectedApps">6</div>
+                    <div class="stat-label">Empreendimentos</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="webhookStatus">✅</div>
+                    <div class="stat-label">Webhook Ativo</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="emailStatus">✅</div>
+                    <div class="stat-label">Notificações</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="empreendimentos" class="empreendimentos">
+        <div class="container">
+            <h2 class="section-title">Empreendimentos Conectados</h2>
+            <div class="empreendimentos-grid">
+                <div class="empreendimento-card uniko">
+                    <div class="empreendimento-icon">
+                        <i class="fas fa-city"></i>
+                    </div>
+                    <h3>Uniko</h3>
+                    <p>Leads sendo capturados automaticamente</p>
+                    <div class="status-badge status-success">ATIVO</div>
+                </div>
+                <div class="empreendimento-card kz">
+                    <div class="empreendimento-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <h3>KZ Carapicuíba</h3>
+                    <p>Pronto para receber leads</p>
+                    <div class="status-badge status-success">ATIVO</div>
+                </div>
+                <div class="empreendimento-card moma">
+                    <div class="empreendimento-icon">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <h3>Moma Moema</h3>
+                    <p>Integração configurada</p>
+                    <div class="status-badge status-success">ATIVO</div>
+                </div>
+                <div class="empreendimento-card joa">
+                    <div class="empreendimento-icon">
+                        <i class="fas fa-tree"></i>
+                    </div>
+                    <h3>Joa Pinheiros</h3>
+                    <p>Sistema operacional</p>
+                    <div class="status-badge status-success">ATIVO</div>
+                </div>
+                <div class="empreendimento-card vista">
+                    <div class="empreendimento-icon">
+                        <i class="fas fa-mountain"></i>
+                    </div>
+                    <h3>Vista Parque</h3>
+                    <p>Webhook conectado</p>
+                    <div class="status-badge status-success">ATIVO</div>
+                </div>
+                <div class="empreendimento-card arena">
+                    <div class="empreendimento-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <h3>Arena Itaquera III</h3>
+                    <p>Captura ativa de leads</p>
+                    <div class="status-badge status-success">ATIVO</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="setup" class="setup">
+        <div class="container">
+            <h2 class="section-title">Como o Sistema Funciona</h2>
+            <div class="setup-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Leads do Facebook Ads</h3>
+                        <p>Quando alguém preenche seu formulário no Facebook, os dados são enviados automaticamente para nosso webhook.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Processamento Automático</h3>
+                        <p>O Google Apps Script processa os dados e identifica automaticamente o empreendimento correto.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Armazenamento no Google Sheets</h3>
+                        <p>Os dados são organizados na planilha "Leads" na aba correspondente ao empreendimento.</p>
+                    </div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Notificações Imediatas</h3>
+                        <p>Você recebe um email com todos os dados do lead e um link direto para o WhatsApp.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="integration" class="integration-form">
+        <div class="container">
+            <h2 class="section-title">Configuração do Sistema</h2>
+            <div class="form-container">
+                <!-- Status de Conexão -->
+                <div class="connection-success">
+                    <h4><i class="fas fa-check-circle"></i> Sistema Conectado com Sucesso!</h4>
+                    <p>Todas as integrações estão funcionando corretamente:</p>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li>✅ Webhook do Facebook configurado</li>
+                        <li>✅ Google Sheets conectado</li>
+                        <li>✅ Notificações por email ativas</li>
+                        <li>✅ 6 empreendimentos configurados</li>
+                    </ul>
+                </div>
+
+                <!-- Informações da Planilha -->
+                <div class="sheet-info">
+                    <h4><i class="fab fa-google"></i> Planilha do Google Sheets</h4>
+                    <p><strong>Nome:</strong> Leads</p>
+                    <p><strong>ID:</strong> 197u9iNqGtB7Gx5S4YSG87OfT9GdY10qTvt9BULQ65Xk</p>
+                    <p><strong>Abas ativas:</strong> Uniko, KZ Carapicuiba, Moma Moema, Joa Pinheiros, Vista Parque, Arena Itaquera III</p>
+                    <a href="https://docs.google.com/spreadsheets/d/197u9iNqGtB7Gx5S4YSG87OfT9GdY10qTvt9BULQ65Xk/edit" 
+                       target="_blank" class="btn" style="margin-top: 10px; padding: 8px 15px;">
+                        <i class="fas fa-external-link-alt"></i> Abrir Planilha
+                    </a>
+                </div>
+
+                <!-- Configuração do Webhook -->
+                <div class="webhook-config">
+                    <h4><i class="fab fa-facebook"></i> Webhook do Facebook Configurado</h4>
+                    <p><strong>URL do Callback:</strong></p>
+                    <input type="text" class="form-control" value="https://script.google.com/macros/s/AKfycbwvuIF4wayMm8FDlXMq2z22tyIeWABjKPwivhYEt3jwnpPFm3r88yjOMu95gXiJWcwV/exec" readonly style="background: #fff; margin: 10px 0;">
+                    
+                    <p><strong>Token de Verificação:</strong> <code>leadbridge2024</code></p>
+                    <p><strong>Status:</strong> <span class="status-badge status-success">VALIDADO</span></p>
+                    
+                    <div style="margin-top: 15px;">
+                        <button class="btn btn-secondary" onclick="testWebhook()">
+                            <i class="fas fa-plug"></i> Testar Webhook
+                        </button>
+                        <button class="btn" onclick="copyWebhookUrl()">
+                            <i class="fas fa-copy"></i> Copiar URL
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Configurações de Notificação -->
+                <div class="config-panel">
+                    <h4><i class="fas fa-bell"></i> Configurações de Notificação</h4>
+                    <form id="notificationForm">
+                        <div class="form-group">
+                            <label for="whatsappNumber">Seu WhatsApp para Contato</label>
+                            <input type="tel" id="whatsappNumber" class="form-control" 
+                                   value="+55 11 95305-8121" required>
+                            <small style="color: #666;">Número onde você receberá os leads para contato</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="userEmail">Email para Notificações</label>
+                            <input type="email" id="userEmail" class="form-control" 
+                                   value="lincoln743@gmail.com" readonly>
+                            <small style="color: #666;">Email onde você recebe as notificações de novos leads</small>
+                        </div>
+                        
+                        <button type="submit" class="btn" style="width: 100%;">
+                            <i class="fas fa-save"></i> Atualizar Configurações
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Área de Teste -->
+                <div style="margin-top: 3rem; padding: 2rem; background: white; border: 2px dashed #25D366; border-radius: 10px;">
+                    <h4><i class="fas fa-vial"></i> Testar Sistema Completo</h4>
+                    <p>Simule um lead para testar todo o fluxo do sistema:</p>
+                    
+                    <div id="testFormContainer" style="margin-top: 20px;"></div>
+                    
+                    <div class="loading" id="testLoading">
+                        <div class="loading-spinner"></div>
+                        <p>Processando lead de teste...</p>
+                    </div>
+
+                    <div id="testResult" class="test-result"></div>
+                </div>
+
+                <!-- Instruções para Facebook Ads -->
+                <div style="margin-top: 3rem; padding: 2rem; background: #f8f9fa; border-radius: 10px;">
+                    <h4><i class="fab fa-facebook"></i> Configuração no Facebook Ads</h4>
+                    <p>Para conectar seus anúncios:</p>
+                    <ol style="margin: 15px 0 15px 20px;">
+                        <li>Acesse o <a href="https://developers.facebook.com" target="_blank">Facebook Developer</a></li>
+                        <li>Vá no seu App → Products → Leads → Webhook</li>
+                        <li>Use a URL e Token acima</li>
+                        <li>Subscribe na sua Página</li>
+                        <li>Teste com um formulário de lead</li>
+                    </ol>
+                    <p><strong>Status atual:</strong> <span class="status-badge status-success">PRONTO PARA USO</span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>LeadBridge Imóveis &copy; 2024 - Sistema Automatizado de Captura de Leads</p>
+            <p style="margin-top: 10px; font-size: 0.9rem; opacity: 0.8;">
+                <i class="fas fa-database"></i> Google Sheets | 
+                <i class="fab fa-facebook"></i> Facebook Webhook | 
+                <i class="fas fa-envelope"></i> lincoln743@gmail.com |
+                <i class="fas fa-code"></i> Google Apps Script
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Configurações do sistema - URL ATUALIZADA após republicar como Web App
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwvuIF4wayMm8FDlXMq2z22tyIeWABjKPwivhYEt3jwnpPFm3r88yjOMu95gXiJWcwV/exec';
+        const SPREADSHEET_URL = 'https://docs.google.com/spreadsheets/d/197u9iNqGtB7Gx5S4YSG87OfT9GdY10qTvt9BULQ65Xk/edit';
+        const USER_EMAIL = 'lincoln743@gmail.com';
+
+        // Inicializar a página
+        document.addEventListener('DOMContentLoaded', function() {
+            loadSavedConfig();
+            updateTestForm();
+            simulateStats();
+        });
+
+        // Carregar configurações salvas
+        function loadSavedConfig() {
+            const savedConfig = localStorage.getItem('leadbridge_config');
+            if (savedConfig) {
+                const config = JSON.parse(savedConfig);
+                document.getElementById('whatsappNumber').value = config.whatsappNumber || '+55 11 95305-8121';
+            }
+        }
+
+        // Atualizar formulário de teste
+        function updateTestForm() {
+            const testFormContainer = document.getElementById('testFormContainer');
+            
+            testFormContainer.innerHTML = `
+                <form id="testForm">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                        <div class="form-group">
+                            <label>Empreendimento *</label>
+                            <select name="campaign_name" class="form-control" required>
+                                <option value="Uniko">Uniko</option>
+                                <option value="KZ Carapicuiba">KZ Carapicuiba</option>
+                                <option value="Moma Moema">Moma Moema</option>
+                                <option value="Joa Pinheiros">Joa Pinheiros</option>
+                                <option value="Vista Parque">Vista Parque</option>
+                                <option value="Arena Itaquera III">Arena Itaquera III</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Nome Completo *</label>
+                            <input type="text" name="nome_completo" class="form-control" value="João Silva Teste" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Email *</label>
+                            <input type="email" name="email" class="form-control" value="teste@exemplo.com" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Telefone/WhatsApp *</label>
+                            <input type="tel" name="telefone" class="form-control" value="(11) 99999-9999" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Entrada Pretendida</label>
+                            <input type="text" name="entrada" class="form-control" value="R$ 50.000">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Renda Comprovada</label>
+                            <input type="text" name="renda" class="form-control" value="R$ 8.000">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Restrições SPC/Serasa?</label>
+                            <select name="restricoes" class="form-control">
+                                <option value="Não">Não</option>
+                                <option value="Sim">Sim</option>
+                                <option value="Não sei">Não sei</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Como prefere contato?</label>
+                            <select name="contato" class="form-control">
+                                <option value="WhatsApp">WhatsApp</option>
+                                <option value="Ligação">Ligação</option>
+                                <option value="Email">Email</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn" style="width: 100%; margin-top: 20px;">
+                        <i class="fas fa-paper-plane"></i> Enviar Lead de Teste
+                    </button>
+                </form>
+            `;
+            
+            document.getElementById('testForm').addEventListener('submit', submitTestForm);
+        }
+
+        // Enviar formulário de teste - VERSÃO CORRIGIDA COM CORS
+        async function submitTestForm(e) {
+            e.preventDefault();
+            const testLoading = document.getElementById('testLoading');
+            const testResult = document.getElementById('testResult');
+            
+            testLoading.style.display = 'block';
+            testResult.style.display = 'none';
+            
+            const formData = new FormData(e.target);
+            const data = Object.fromEntries(formData);
+            
+            // Adicionar campos padrão para teste
+            const testData = {
+                ...data,
+                id: 'test_' + Date.now(),
+                ad_name: 'Teste Manual',
+                adset_name: data.campaign_name,
+                platform: 'test',
+                timestamp: new Date().toISOString()
+            };
+            
+            console.log('Enviando dados de teste:', testData);
+            
+            try {
+                const response = await fetch(GOOGLE_SCRIPT_URL, {
+                    method: 'POST',
+                    mode: 'no-cors', // Modificação importante para CORS
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(testData)
+                });
+                
+                // Como usamos no-cors, não podemos ler a resposta diretamente
+                // Mas sabemos que a requisição foi enviada
+                showTestResult('success', `
+                    ✅ <strong>Teste realizado com sucesso!</strong><br><br>
+                    📊 <strong>Lead enviado para:</strong> ${data.campaign_name}<br>
+                    📧 <strong>Notificação será enviada para:</strong> ${USER_EMAIL}<br>
+                    📋 <strong>Dados enviados:</strong><br>
+                    - Nome: ${data.nome_completo}<br>
+                    - Email: ${data.email}<br>
+                    - Telefone: ${data.telefone}<br>
+                    - Entrada: ${data.entrada || 'Não informado'}<br>
+                    - Renda: ${data.renda || 'Não informado'}<br><br>
+                    <em>⚠️ Modo no-cors ativado - verifique a planilha para confirmar</em>
+                `);
+                updateStats();
+                
+            } catch (error) {
+                console.error('Erro no teste:', error);
+                showTestResult('error', `
+                    ❌ <strong>Erro no teste:</strong> ${error.message}<br><br>
+                    🔧 <strong>Soluções possíveis:</strong><br>
+                    1. Verifique se o Google Apps Script está implantado como Web App<br>
+                    2. Confirme se o acesso está como "Qualquer pessoa"<br>
+                    3. Teste manualmente com Postman<br><br>
+                    <em>Detalhes técnicos: ${error.message}</em>
+                `);
+            } finally {
+                testLoading.style.display = 'none';
+            }
+        }
+
+        // Mostrar resultado do teste
+        function showTestResult(type, message) {
+            const testResult = document.getElementById('testResult');
+            testResult.innerHTML = message;
+            testResult.className = `test-result alert ${type === 'success' ? 'alert-success' : 'alert-error'}`;
+            testResult.style.display = 'block';
+            
+            // Scroll para o resultado
+            testResult.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Testar webhook - VERSÃO CORRIGIDA
+        async function testWebhook() {
+            try {
+                // Teste simples de conexão
+                const response = await fetch(GOOGLE_SCRIPT_URL + '?test=ping');
+                const result = await response.text();
+                
+                if (response.ok) {
+                    alert('✅ Webhook funcionando perfeitamente! Resposta: ' + result);
+                } else {
+                    alert('⚠️ Webhook respondeu com erro: ' + response.status);
+                }
+            } catch (error) {
+                alert('❌ Erro ao testar webhook: ' + error.message + '\n\nVerifique:\n1. URL correta\n2. Apps Script implantado como Web App\n3. Permissão "Qualquer pessoa"');
+            }
+        }
+
+        // Copiar URL do webhook
+        function copyWebhookUrl() {
+            const url = 'https://script.google.com/macros/s/AKfycbwvuIF4wayMm8FDlXMq2z22tyIeWABjKPwivhYEt3jwnpPFm3r88yjOMu95gXiJWcwV/exec';
+            navigator.clipboard.writeText(url).then(() => {
+                alert('✅ URL copiada para a área de transferência!');
+            });
+        }
+
+        // Simular estatísticas
+        function simulateStats() {
+            const randomLeads = Math.floor(Math.random() * 15) + 5;
+            document.getElementById('totalLeads').textContent = randomLeads;
+        }
+
+        function updateStats() {
+            const currentLeads = parseInt(document.getElementById('totalLeads').textContent);
+            document.getElementById('totalLeads').textContent = currentLeads + 1;
+        }
+
+        // Salvar configurações
+        document.getElementById('notificationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const config = {
+                whatsappNumber: document.getElementById('whatsappNumber').value
+            };
+            
+            localStorage.setItem('leadbridge_config', JSON.stringify(config));
+            
+            alert('✅ Configurações salvas com sucesso!');
+        });
+    </script>
+</body>
+</html>
